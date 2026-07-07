@@ -1,0 +1,18 @@
+Source: wb-welrok-relay
+Section: misc
+Priority: optional
+Maintainer: Ivan Belokrylov <belokrylov.i@welrok.com>
+Build-Depends:  debhelper (>= 9),
+                python3,
+                python3-venv,
+                python3-dev,
+                dh-virtualenv (>= 1.1),
+                python3-aiohttp (>= 3.7.4),
+                python3-jsonschema (>= 3.2.0)
+Standards-Version: 4.5.1
+
+Package: wb-welrok-relay
+Architecture: all
+Depends: ${misc:Depends}, ${python3:Depends}
+Description: Wiren Board MQTT Driver for Welrok relay
+ This is a distribution of "wb-welrok-relay" packaged as a self-contained

@@ -1,0 +1,45 @@
+#!/usr/bin/env python
+
+from setuptools import setup
+
+setup(
+    name="wb-welrok-relay",
+    use_scm_version={
+        "version_scheme": "guess-next-dev",
+        "local_scheme": "dirty-tag",
+        "fallback_version": "0.0.15",
+    },
+    setup_requires=["setuptools_scm"],
+    author="Ivan Belokrylov",
+    author_email="belokrylov.i@welrok.com",
+    maintainer="Welrok",
+    maintainer_email="info@welrok.com",
+    description="Wiren Board MQTT Driver for Welrok relay",
+    packages=["wb_welrok_relay"],
+    entry_points={"console_scripts": ["wb-welrok-relay = wb_welrok_relay.main:main"]},
+    license="MIT",
+    install_requires=[
+        "rpds-py==0.5.3",
+        "aiohttp==3.9.5",
+        "aiosignal",
+        "attrs",
+        "bidict",
+        "certifi",
+        "charset-normalizer",
+        "frozenlist",
+        "h11",
+        "idna",
+        "multidict",
+        "paho-mqtt==1.5.1",
+        "paho-socket==0.0.3",
+        "python-engineio",
+        "referencing",
+        "requests",
+        "rpds-py",
+        "simple-websocket",
+        "urllib3",
+        "wsproto",
+        "yarl",
+        "jsonschema",
+    ],
+)

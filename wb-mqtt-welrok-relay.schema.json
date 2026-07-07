@@ -1,0 +1,184 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "type": "object",
+    "title": "Welrok relay settings",
+    "configFile": {
+      "path": "/etc/wb-welrok-relay.conf",
+      "service": "wb-welrok-relay",
+      "toJSON": ["wb-welrok-relay", "-j"],
+      "validate": false
+    },
+    "definitions": {
+        "device": {
+            "type": "object",
+            "title": "Device",
+            "headerTemplate": "{{self.device_title}}",
+            "properties": {
+                "device_id": {
+                    "type": "string",
+                    "title": "WB MQTT id of the device",
+                    "default": "",
+                    "description": "The ID will be used to create a branch in Wiren Board MQTT /devices/{ID}/",
+                    "propertyOrder": 1
+                },
+                "device_title": {
+                    "type": "string",
+                    "title": "Device name",
+                    "default": "",
+                    "description": "Displayed device name in the Wiren Board panel",
+                    "propertyOrder": 2
+                },
+                "device_model": {
+                    "type": "string",
+                    "title": "Device model",
+                    "description": "Relay model: ms (MasterSwitch) or d2w (D2W voltage relay)",
+                    "enum": ["ms", "d2w"],
+                    "default": "ms",
+                    "propertyOrder": 3
+                },
+                "device_ip": {
+                    "type": "string",
+                    "title": "Relay API IP address",
+                    "default": "",
+                    "description": "IP address of Welrok relay",
+                    "propertyOrder": 4,
+                    "format": "ipv4"
+                },
+                "inner_mqtt_client_id": {
+                    "type": "string",
+                    "title": "Internal mqtt client_id",
+                    "default": "",
+                    "description": "Id specified on the Welrok relay in the Client ID field",
+                    "propertyOrder": 5
+                },
+                "inner_mqtt_pubprefix": {
+                    "type": "string",
+                    "title": "Internal mqtt pubprefix",
+                    "default": "",
+                    "description": "Topic specified on the Welrok relay in the Publish prefix field",
+                    "propertyOrder": 6
+                },
+                "inner_mqtt_subprefix": {
+                    "type": "string",
+                    "title": "Internal mqtt subprefix",
+                    "default": "",
+                    "description": "Topic specified on the Welrok relay in the Subscribe path field",
+                    "propertyOrder": 7
+                },
+                "serial_number": {
+                    "type": "string",
+                    "title": "Relay serial number",
+                    "default": "",
+                    "description": "Required for local relay control",
+                    "propertyOrder": 8
+                },
+                "mqtt_enable": {
+                    "type": "boolean",
+                    "title": "Use MQTT",
+                    "default": false,
+                    "description": "Use inner mqtt for relay control (MS model only)",
+                    "propertyOrder": 9
+                },
+                "inverted_telemetry": {
+                    "type": "boolean",
+                    "title": "Invert telemetry (MS only)",
+                    "default": false,
+                    "description": "Invert f.10 reading: use when device reports 0=ON, 1=OFF in telemetry",
+                    "propertyOrder": 10
+                },
+                "inverted_cmd": {
+                    "type": "boolean",
+                    "title": "Invert command (MS only)",
+                    "default": false,
+                    "description": "Invert relay command: use for NC (normally-closed) relays where ON sends 0",
+                    "propertyOrder": 11
+                }
+            },
+            "required": [
+              "device_id",
+              "device_title",
+              "device_model",
+              "device_ip",
+              "inner_mqtt_client_id",
+              "inner_mqtt_pubprefix",
+              "inner_mqtt_subprefix",
+              "serial_number",
+              "mqtt_enable"
+            ],
+            "options": {
+                "disable_edit_json": true,
+                "disable_collapse": true,
+                "disable_properties": true
+            }
+        }
+    },
+    "properties": {
+        "devices": {
+            "type": "array",
+            "title": "Welrok relay",
+            "items": { "$ref": "#/definitions/device"},
+            "options": {
+                "array_controls_top": true,
+                "disable_array_delete_last_row": true,
+                "disable_array_reorder": true,
+                "disable_collapse": true,
+                "enable_array_copy": true,
+                "disable_edit_json": true
+            },
+            "_format": "tabs",
+            "propertyOrder": 1
+        },
+        "mqtt_server_uri": {
+            "type": "string",
+            "title": "MQTT broker URI",
+            "default": "tcp://localhost:1883",
+            "description": "Broker Uri with login and password. Required if broker has user and password. Example line: 'tcp://user:password@localhost:1883'",
+            "propertyOrder": 2
+        },
+        "debug": {
+            "type": "boolean",
+            "title": "Enable debug logging",
+            "default": false,
+            "_format": "checkbox",
+            "propertyOrder": 3
+        }
+    },
+    "required": [
+        "devices",
+        "debug"
+    ],
+    "options": {
+        "disable_edit_json": true,
+        "disable_collapse": true,
+        "disable_properties": true
+    },
+    "translations": {
+        "ru": {
+            "Welrok relay settings": "Настройки реле Welrok",
+            "Device": "Устройство",
+            "Welrok relay": "Реле Welrok",
+            "Enable debug logging": "Режим отладки",
+            "WB MQTT id of the device": "Идентификатор устройства в MQTT WB",
+            "Device name": "Название устройства",
+            "Device model": "Модель устройства",
+            "Relay API IP address": "IP-адрес API реле",
+            "Internal mqtt client_id": "Внутренний mqtt client_id",
+            "Internal mqtt pubprefix": "Внутренний префикс публикации mqtt",
+            "Internal mqtt subprefix": "Внутренний префикс подписки mqtt",
+            "Relay serial number": "Серийный номер реле",
+            "Use MQTT": "Использовать внутренний mqtt",
+            "Use inner mqtt for relay control (MS model only)": "Использовать внутренний mqtt для управления реле (только модель MS)",
+            "Invert relay control (MS only)": "Инвертировать управление реле (только MS)",
+            "Invert on/off for MS relay: use when physical relay logic is reversed": "Инвертировать вкл/выкл реле MS: применять когда логика физического реле перевёрнута",
+            "Relay model: ms (MasterSwitch) or d2w (D2W voltage relay)": "Модель реле: ms (MasterSwitch) или d2w (реле защиты напряжения D2W)",
+            "Required for local relay control": "Необходим для локального управления реле",
+            "The ID will be used to create a branch in Wiren Board MQTT /devices/{ID}/": "ID будет использован для создания ветки в Wiren Board MQTT /devices/{ID}/",
+            "Displayed device name in the Wiren Board panel": "Отображаемое название устройства в панели Wiren Board",
+            "IP address of Welrok relay": "IP-адрес реле Welrok",
+            "Id specified on the Welrok relay in the Client ID field": "Id заданный на реле Welrok в поле Client ID",
+            "Topic specified on the Welrok relay in the Publish prefix field": "Топик заданный на реле Welrok в поле Publish prefix",
+            "Topic specified on the Welrok relay in the Subscribe path field": "Топик заданный на реле Welrok в поле Subscribe path",
+            "Broker Uri with login and password. Required if broker has user and password. Example line: 'tcp://user:password@localhost:1883'": "Uri брокера с логином и паролем. Обязательна, если у брокера установлены пользователь и пароль. Пример: 'tcp://user:password@localhost:1883'"
+        }
+    }
+}

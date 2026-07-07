@@ -1,0 +1,4 @@
+bin/wb-welrok-relay /usr/bin
+wb-mqtt-welrok-relay.schema.json /usr/share/wb-mqtt-confed/schemas
+wb-welrok-relay.conf /etc
+21wb-mqtt-welrok-relay /etc/wb-configs.d
